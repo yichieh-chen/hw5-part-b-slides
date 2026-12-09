@@ -62,6 +62,10 @@ src: ./pages/07-rejected.md
 ---
 
 ---
+src: ./pages/07a-diagram-diff.md
+---
+
+---
 src: ./pages/08-implementation.md
 ---
 

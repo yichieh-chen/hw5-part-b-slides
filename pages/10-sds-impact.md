@@ -17,7 +17,7 @@ class: py-10
   </div>
   <div v-click flex items-center gap-4 border="2 solid white/5" bg="white/5" rounded-lg px-5 py-3>
     <div i-carbon:flow text-blue-300 text-2xl />
-    <div><span font-semibold>4.2／4.3 與類別圖</span><span opacity-70 text-sm ml-3>#1、#2、#3、#5、#6、#9、#10 會改到方法簽名與關聯</span></div>
+    <div><span font-semibold>4.2／4.3 與類別圖</span><span opacity-70 text-sm ml-3>#1～#3 已畫進類別圖與 seq-crisis（waterfall PR #13）；#5、#6、#9、#10 待更新（#9 骨架在未合併分支）</span></div>
   </div>
   <div v-click flex items-center gap-4 border="2 solid white/5" bg="white/5" rounded-lg px-5 py-3>
     <div i-carbon:user-multiple text-amber-300 text-2xl />
