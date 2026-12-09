@@ -4,7 +4,7 @@ class: py-10
 
 # 接受了哪些
 
-<span>9 條接受、1 條部分接受</span>
+<span>AI 提出 14 條：9 條接受、1 條部分接受、4 條拒絕</span>
 
 <div mt-3 text-sm class="compact-table">
 

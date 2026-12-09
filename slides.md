@@ -30,27 +30,7 @@ HW5 Part B · group-waterfall（Waterfall + AI 組）
 </div>
 
 ---
-src: ./pages/02-method.md
----
-
----
 src: ./pages/02b-prompt.md
----
-
----
-src: ./pages/03-results.md
----
-
----
-src: ./pages/04-suggestions-1.md
----
-
----
-src: ./pages/05-suggestions-2.md
----
-
----
-src: ./pages/06-accepted.md
 ---
 
 ---
@@ -66,19 +46,7 @@ src: ./pages/07a-diagram-diff.md
 ---
 
 ---
-src: ./pages/08-implementation.md
----
-
----
 src: ./pages/09-ci.md
----
-
----
-src: ./pages/10-sds-impact.md
----
-
----
-src: ./pages/11-lessons.md
 ---
 
 ---
