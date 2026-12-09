@@ -15,7 +15,7 @@ class: py-10
 | 3 | 維修去重移到 TaskDispatcher | 資訊隱藏、內聚 | 「未完成」是 Task 的狀態，Station 自己記旗標會漏清 |
 | 5 | `produce()`／`isAssignable()` 放到 Facility 基底 | LSP、OCP | 呼叫端不用再判斷子類別，符合 D2 自己寫的 LSP |
 | 6 | 鄰接查詢改由 `Station.getNeighbors()` 提供 | 耦合、LoD | 地圖只在 Station，Facility 不必反過來依賴 Station |
-| 9 | `Crisis.apply(ctx) -> bool` | DIP、耦合 | 「沒有目標就改抽」和固定亂數種子才有地方實作 |
+| 9 | `Crisis.apply(ctx) -> bool` | DIP、耦合 | 「沒有目標就改抽」和固定亂數種子才有地方實作（**已實作**） |
 | 10 | Wave 用 callback 回報，不直接呼叫 GameClock | 耦合、DIP | 拿掉 GameClock → CrisisManager → Wave 的循環依賴 |
 | 11 | 只收 `FailureRules` 純函式 | SRP、內聚 | 25%、119 秒這類邊界好測；GameSession 不收 |
 | 13 | Colonist 欄位改私有、存活人數只算一處 | 資訊隱藏、內聚 | 失敗判定和發展評估才不會算出不同結果（待 4.1 確認） |
