@@ -34,6 +34,18 @@ src: ./pages/02b-prompt.md
 ---
 
 ---
+src: ./pages/04-suggestions-1.md
+---
+
+---
+src: ./pages/05-suggestions-2.md
+---
+
+---
+src: ./pages/06b-issue-map.md
+---
+
+---
 src: ./pages/06a-accepted-list.md
 ---
 

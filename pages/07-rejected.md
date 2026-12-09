@@ -13,7 +13,7 @@ class: py-10
 <div border="2 solid red-800" bg="red-800/15" rounded-lg overflow-hidden h-full>
   <div bg="red-800/40" px-4 py-2 flex items-center>
     <div i-carbon:close-outline text-red-300 text-xl mr-2 />
-    <span font-bold>#4、#7 → D1</span>
+    <span font-bold>#4、#7 → D1</span><span text-xs opacity-70 ml-auto>#4 ISP、SRP / #7 資訊隱藏</span>
   </div>
   <div px-4 py-3 text-sm flex flex-col gap-3>
     <div text-xs opacity-80><span font-bold>建議：</span>#4 把 Station 拆成 StationStatus、SupplyPort 等 4 個窄介面；#7 查詢改回傳唯讀的 FacilityView</div>
@@ -25,7 +25,7 @@ class: py-10
 <div border="2 solid red-800" bg="red-800/15" rounded-lg overflow-hidden h-full>
   <div bg="red-800/40" px-4 py-2 flex items-center>
     <div i-carbon:user text-red-300 text-xl mr-2 />
-    <span font-bold>#8 → D4 由人決定</span>
+    <span font-bold>#8 → D4 由人決定</span><span text-xs opacity-70 ml-auto>#8 資訊隱藏、內聚</span>
   </div>
   <div px-4 py-3 text-sm flex flex-col gap-3>
     <div text-xs opacity-80><span font-bold>建議：</span>#8 單次損壞上限改由 Station.damageFacilities() 自動削減</div>
@@ -37,7 +37,7 @@ class: py-10
 <div border="2 solid red-800" bg="red-800/15" rounded-lg overflow-hidden h-full>
   <div bg="red-800/40" px-4 py-2 flex items-center>
     <div i-carbon:time text-red-300 text-xl mr-2 />
-    <span font-bold>#12 → YAGNI</span>
+    <span font-bold>#12 → YAGNI</span><span text-xs opacity-70 ml-auto>#12 SRP、DIP</span>
   </div>
   <div px-4 py-3 text-sm flex flex-col gap-3>
     <div text-xs opacity-80><span font-bold>建議：</span>#12 從 CrisisManager 抽出 CoefficientPolicy 與 DebugLogSink</div>
