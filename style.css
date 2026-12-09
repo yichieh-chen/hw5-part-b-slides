@@ -13,35 +13,34 @@
   margin-bottom: 0.25rem;
 }
 
-.slidev-layout strong {
-  font-weight: 600;
+.slidev-layout h1 + p,
+.slidev-layout h1 + span {
+  opacity: 0.6;
 }
 
-/* The default theme dims the first paragraph after h1; content slides keep it at full strength. */
-.slidev-layout.default h1 + p {
-  opacity: 1;
-  margin-top: 1rem;
+.slidev-vclick-target {
+  transition: opacity 500ms ease, filter 200ms ease;
 }
 
-.slidev-layout h3 {
-  font-size: 1.05rem;
-  font-weight: 600;
-  margin-top: 1rem;
-  opacity: 1;
+.slidev-vclick-hidden {
+  opacity: 0;
+  pointer-events: none;
+  filter: blur(3px);
 }
 
 .fade-out-leave-active {
-  transition: opacity calc(var(--slidev-transition-duration) * 0.6) ease-out;
+  transition: opacity calc(var(--slidev-transition-duration) * 0.6) ease-out, filter 200ms ease;
 }
 
 .fade-out-enter-active {
-  transition: opacity calc(var(--slidev-transition-duration) * 0.8) ease-in;
+  transition: opacity calc(var(--slidev-transition-duration) * 0.8) ease-in, filter 200ms ease;
   transition-delay: calc(var(--slidev-transition-duration) * 0.6);
 }
 
 .fade-out-enter-from,
 .fade-out-leave-to {
   opacity: 0;
+  filter: blur(5px);
 }
 
 /* Tables on the dark glow background */

@@ -16,166 +16,407 @@ mdc: true
 routerMode: hash
 ---
 
-# HW5 Part B：AI 設計審查
+<div translate-x--14>
 
-group-waterfall（Waterfall + AI 組）
+<h1 text-5xl>讓 AI 審查我們的設計</h1>
 
----
+HW5 Part B · group-waterfall（Waterfall + AI 組）
 
-# 審查範圍與做法
-
-**給 AI 看的設計**
-
-- 第 2 章元件表、第 3 章設計決定 D1～D4
-- 4.2 Station、4.3 危機與時間（Component 2、3）
-- 兩張類別圖：class-station-crisis（PR #9）、class-colonist-control
-
-**怎麼審**
-
-- 另開一個 AI agent（Claude Opus 5.5），它只看得到我們給的 prompt
-- 面向：耦合、內聚、資訊隱藏、SOLID
-- 每條建議要寫出：哪個元素、違反哪個原則、為什麼重要、怎麼改、回歸測試
-
-**沒有給的**：密碼與 API key、組員姓名（改成組員 A／B）。收不收建議由我們決定。
-
-完整 prompt 和 AI 輸出放在 SDS 附錄 B 與 repo 的 `docs/hw5/part-b/`。
-
----
-
-# 結果：14 條建議
-
-<div text-2xl leading-loose my-6>
-接受 9 條　·　部分接受 1 條　·　拒絕 4 條
 </div>
 
-作業要求是至少 8 條、2 條接受、2 條拒絕、1 條實作並跑測試，四項都有做到。
-
-接受或拒絕的理由都對照第 3 章的 D1～D4。目前是草案，組內確認後定稿。
+<div absolute bottom-10 right-14 flex items-center gap-2 text-sm opacity-60>
+  <div i-carbon:bot />
+  <span>AI 是 reviewer，不是 author</span>
+</div>
 
 ---
+class: py-10
+---
 
-# 建議一覽（1/2）：Station 與 Facility
+# 我們交給 AI 什麼
+
+<span>設計來源、審查面向、以及我們刻意不給的東西</span>
+
+<div mt-6 />
+
+<div grid grid-cols-3 gap-3 h-78>
+
+<v-clicks>
+
+<div border="2 solid white/5" rounded-lg overflow-hidden bg="white/5" backdrop-blur-sm h-full>
+  <div flex items-center bg="white/10" px-3 py-2 rounded-md>
+    <div i-carbon:document text-blue-300 text-sm mr-2 />
+    <div font-semibold>設計來源</div>
+  </div>
+  <div px-4 py-3 flex flex-col gap-3>
+    <div><div text-sm font-medium>第 2 章 元件表</div><div text-xs opacity-70>模組清單</div></div>
+    <div><div text-sm font-medium>第 3 章 D1～D4</div><div text-xs opacity-70>已做過的設計決定</div></div>
+    <div><div text-sm font-medium>4.2 Station、4.3 危機與時間</div><div text-xs opacity-70>Component 2、3 的類別</div></div>
+    <div><div text-sm font-medium>兩張類別圖</div><div text-xs opacity-70>class-station-crisis（PR #9）、class-colonist-control</div></div>
+  </div>
+</div>
+
+<div border="2 solid white/5" rounded-lg overflow-hidden bg="white/5" backdrop-blur-sm h-full>
+  <div flex items-center bg="white/10" px-3 py-2 rounded-md>
+    <div i-carbon:search text-amber-300 text-sm mr-2 />
+    <div font-semibold>審查方式</div>
+  </div>
+  <div px-4 py-3 flex flex-col gap-3>
+    <div><div text-sm font-medium>獨立的 AI agent</div><div text-xs opacity-70>Claude Opus 5.5，只看得到 prompt</div></div>
+    <div><div text-sm font-medium>耦合・內聚・資訊隱藏・SOLID</div><div text-xs opacity-70>四個審查面向</div></div>
+    <div><div text-sm font-medium>每條建議五個欄位</div><div text-xs opacity-70>元素、原則、為什麼重要、具體改法、回歸測試</div></div>
+  </div>
+</div>
+
+<div border="2 solid white/5" rounded-lg overflow-hidden bg="white/5" backdrop-blur-sm h-full>
+  <div flex items-center bg="white/10" px-3 py-2 rounded-md>
+    <div i-carbon:locked text-green-300 text-sm mr-2 />
+    <div font-semibold>沒有給的</div>
+  </div>
+  <div px-4 py-3 flex flex-col gap-3>
+    <div><div text-sm font-medium>密碼、API key</div><div text-xs opacity-70>prompt 裡完全沒有</div></div>
+    <div><div text-sm font-medium>個人資料</div><div text-xs opacity-70>組員姓名改成「組員 A／B」</div></div>
+    <div><div text-sm font-medium>決定權</div><div text-xs opacity-70>收或不收由我們決定</div></div>
+  </div>
+</div>
+
+</v-clicks>
+
+</div>
+
+<div v-click mt-5 flex justify-center>
+  <div border="2 solid white/5" bg="white/5" backdrop-blur-sm rounded-lg px-6 py-3 flex items-center gap-3>
+    <div i-carbon:document-attachment text-yellow-300 text-2xl />
+    <span>完整 prompt 與 AI 輸出原文：SDS 附錄 B、repo <code>docs/hw5/part-b/</code></span>
+  </div>
+</div>
+
+---
+layout: center
+class: text-center
+---
+
+# 14 條建議
+
+<div mt-10 flex justify-center gap-6>
+  <div v-click border="2 solid green-700" bg="green-800/20" rounded-xl w-44 py-6>
+    <div text-6xl font-semibold text-green-300>9</div>
+    <div mt-2 opacity-80>接受</div>
+  </div>
+  <div v-click border="2 solid amber-700" bg="amber-800/20" rounded-xl w-44 py-6>
+    <div text-6xl font-semibold text-amber-300>1</div>
+    <div mt-2 opacity-80>部分接受</div>
+  </div>
+  <div v-click border="2 solid red-800" bg="red-800/20" rounded-xl w-44 py-6>
+    <div text-6xl font-semibold text-red-300>4</div>
+    <div mt-2 opacity-80>拒絕</div>
+  </div>
+</div>
+
+<div v-click mt-10 text-sm opacity-70 flex flex-col gap-1>
+  <div>作業最低要求：≥8 條、≥2 接受、≥2 拒絕、≥1 實作並跑測試 <span text-green-300>→ 全部達到</span></div>
+  <div>理由全部對齊第 3 章 D1～D4 · 決定是草案，由組內確認後定稿</div>
+</div>
+
+---
+class: py-10
+---
+
+# 建議一覽（1/2）
+
+<span>耦合與資訊隱藏，集中在 Station 與 Facility</span>
+
+<div mt-5 />
 
 | # | 建議 | 原則 | 決定 |
 | --- | --- | --- | --- |
-| 1 | 預留物資改用 `SupplyReservation` 物件，每筆只結算一次 | 資訊隱藏、耦合 | 接受，已實作 |
-| 2 | Station ↔ TaskDispatcher 雙向依賴，改成 Station 發 `repair_needed` signal | 耦合、DIP | 接受 |
-| 3 | 維修去重需要 Task 狀態，移到 `TaskDispatcher.requestRepair()` | 資訊隱藏、內聚 | 接受 |
-| 4 | Station 有 20 個方法，拆成 4 個窄介面 | ISP、SRP | 拒絕 |
-| 5 | `produce()`、`isAssignable()` 移到 Facility 基底並給預設值 | LSP、OCP | 接受 |
-| 6 | `Facility.neighbors()` 需要地圖，改由 `Station.getNeighbors()` 提供 | 耦合、LoD | 接受 |
-| 7 | 查詢回傳可修改的 Facility，改回傳唯讀 view | 資訊隱藏 | 拒絕 |
+| 1 | 預留物資改用 `SupplyReservation` 物件，每筆只結算一次 | 資訊隱藏、耦合 | <span text-green-300>接受・已實作</span> |
+| 2 | Station ↔ TaskDispatcher 雙向依賴 → Station 發 `repair_needed` signal | 耦合、DIP | <span text-green-300>接受</span> |
+| 3 | 維修去重需要 Task 狀態 → 移到 `TaskDispatcher.requestRepair()` | 資訊隱藏、內聚 | <span text-green-300>接受</span> |
+| 4 | Station 20 個方法 → 拆成 4 個窄介面 | ISP、SRP | <span text-red-300>拒絕</span> |
+| 5 | `produce()`／`isAssignable()` 移到 Facility 基底，給預設值 | LSP、OCP | <span text-green-300>接受</span> |
+| 6 | `Facility.neighbors()` 需要地圖 → `Station.getNeighbors()` | 耦合、LoD | <span text-green-300>接受</span> |
+| 7 | 查詢回傳可改的 Facility → 改回傳唯讀 view | 資訊隱藏 | <span text-red-300>拒絕</span> |
 
 ---
+class: py-10
+---
 
-# 建議一覽（2/2）：危機、時間、殖民者
+# 建議一覽（2/2）
+
+<span>危機、時間與殖民者</span>
+
+<div mt-5 />
 
 | # | 建議 | 原則 | 決定 |
 | --- | --- | --- | --- |
-| 8 | FR-STN-18 的單次上限要用到 k，由 Station 統一削減 | 資訊隱藏、內聚 | 拒絕，交組內與客戶討論 |
-| 9 | `Crisis.apply()` 改成 `apply(ctx) -> bool` | DIP、耦合 | 接受 |
-| 10 | GameClock → CrisisManager → Wave → GameClock 有循環，改傳 callback | 耦合、DIP | 接受 |
-| 11 | GameClock 職責太多，抽出 `FailureRules`、`GameSession` | SRP、內聚 | 部分接受 |
-| 12 | CrisisManager 拆出 `CoefficientPolicy`、`DebugLogSink` | SRP、DIP | 拒絕，實作時再評估 |
-| 13 | Colonist 欄位公開、存活人數算了三次，改私有並加 `aliveCount()` | 資訊隱藏、內聚 | 接受，待負責人確認 |
-| 14 | Task 狀態轉換沒有人負責，由 Task 持有轉換表 | 內聚、資訊隱藏 | 接受，待負責人確認 |
+| 8 | FR-STN-18 單次上限要用 k → 由 Station 統一削減 | 資訊隱藏、內聚 | <span text-red-300>拒絕・交組內與客戶</span> |
+| 9 | `Crisis.apply()` → `apply(ctx) -> bool` | DIP、耦合 | <span text-green-300>接受</span> |
+| 10 | GameClock → CrisisManager → Wave → GameClock 循環 → 傳 callback | 耦合、DIP | <span text-green-300>接受</span> |
+| 11 | GameClock 職責太多 → 抽 `FailureRules`、`GameSession` | SRP、內聚 | <span text-amber-300>部分接受</span> |
+| 12 | CrisisManager 拆 `CoefficientPolicy`、`DebugLogSink` | SRP、DIP | <span text-red-300>拒絕・實作時再評估</span> |
+| 13 | Colonist 欄位公開、存活人數算三次 → 私有 + `aliveCount()` | 資訊隱藏、內聚 | <span text-green-300>接受・待確認</span> |
+| 14 | Task 狀態轉換沒人負責 → Task 持有轉換表 | 內聚、資訊隱藏 | <span text-green-300>接受・待確認</span> |
 
 ---
-
-# 接受的例子
-
-### #1 預留只結算一次
-
-4.2 的 `completeBuild()` 會 consume，IF-03 又讓 TaskDispatcher 呼叫 `consumeSupply()`。兩邊都執行的話，第二次 consume 會扣到別人的進食預留。這是補強 D1，不是推翻它。
-
-### #2 改成單向依賴
-
-4.2 本來就把 Station ↔ TaskDispatcher 列為已知的耦合點。改用 signal 之後，Station 可以單獨測試，開局時也不會有一邊還是 null。
-
-### #11 只收 FailureRules
-
-FR-CORE-08～10 驗收時要測「25% 剛好不觸發」「119 秒不觸發」這類邊界，寫成純函式比較好測。
-`GameSession` 沒有收：這是單一場景的小遊戲，多一個組裝類別對測試沒有幫助。
-
+class: py-10
 ---
 
-# 拒絕的例子
+# 為什麼接受
 
-### #4、#7：和 D1 衝突
+<span>三個代表性的例子</span>
 
-Station 方法很多，確實有 god class 的風險，但這是 D1 當初就接受的取捨，換來物資和損壞只有一個入口。兩個人的課程專案多 4 個 view 類別不划算，我們改用 4.2 的介面表和 code review 控管。
+<div mt-6 grid grid-cols-3 gap-4>
 
-### #8：依 D4 由人決定
+<v-clicks>
 
-超過單次上限時要平均分攤、先削相鄰設施，還是讓危機不要抽到這麼大，會影響遊戲手感，依第 3 章不交給 AI 決定。不過 AI 指出「k 改了，上限也要跟著改」是對的，已列為待討論事項。
+<div border="2 solid green-800" bg="green-800/15" rounded-lg overflow-hidden h-full>
+  <div bg="green-800/40" px-4 py-2 flex items-center>
+    <div i-carbon:checkmark-outline text-green-300 text-xl mr-2 />
+    <span font-bold>#1 預留只結算一次</span>
+  </div>
+  <div px-4 py-3 text-sm flex flex-col gap-3>
+    <div>4.2 的 <code>completeBuild()</code> 會 consume，IF-03 又讓 TaskDispatcher 呼叫 <code>consumeSupply()</code>。</div>
+    <div>兩條路都走時，第二次 consume <span text-amber-300>會吃掉別人的進食預留</span>。</div>
+    <div text-xs opacity-70>補強 D1，不是推翻 D1</div>
+  </div>
+</div>
 
-### #12：現在還太早
+<div border="2 solid green-800" bg="green-800/15" rounded-lg overflow-hidden h-full>
+  <div bg="green-800/40" px-4 py-2 flex items-center>
+    <div i-carbon:arrow-right text-green-300 text-xl mr-2 />
+    <span font-bold>#2 單向依賴</span>
+  </div>
+  <div px-4 py-3 text-sm flex flex-col gap-3>
+    <div>4.2 自己就把 Station ↔ TaskDispatcher 列為已知耦合點。</div>
+    <div>改成 signal 後，Station 可以<span text-amber-300>不靠 TaskDispatcher 單獨測</span>，開局也不會有一邊是 null。</div>
+  </div>
+</div>
 
-4.3 已經決定 rawTarget 公式要等實作時依試玩結果再定（NFR-10），公式還沒定就先設計介面太早，之後公式變複雜再拆。
+<div border="2 solid amber-800" bg="amber-800/15" rounded-lg overflow-hidden h-full>
+  <div bg="amber-800/40" px-4 py-2 flex items-center>
+    <div i-carbon:split text-amber-300 text-xl mr-2 />
+    <span font-bold>#11 只收 FailureRules</span>
+  </div>
+  <div px-4 py-3 text-sm flex flex-col gap-3>
+    <div>25% 剛好不觸發、119 秒不觸發是 FR-CORE-08～10 的驗收重點，<span text-amber-300>純函式才好測</span>。</div>
+    <div text-xs opacity-70>不收 GameSession：單一場景的小遊戲，多一個組裝類別換不到新的可測性</div>
+  </div>
+</div>
 
+</v-clicks>
+
+</div>
+
+---
+class: py-10
+---
+
+# 為什麼拒絕
+
+<span>理由對齊第 3 章已做過的設計決定</span>
+
+<div mt-6 grid grid-cols-3 gap-4>
+
+<v-clicks>
+
+<div border="2 solid red-800" bg="red-800/15" rounded-lg overflow-hidden h-full>
+  <div bg="red-800/40" px-4 py-2 flex items-center>
+    <div i-carbon:close-outline text-red-300 text-xl mr-2 />
+    <span font-bold>#4、#7 → D1</span>
+  </div>
+  <div px-4 py-3 text-sm flex flex-col gap-3>
+    <div>Station 方法多、有 god class 風險，是 D1 <span text-amber-300>已經接受的取捨</span>：換到物資與損壞只有一個入口。</div>
+    <div text-xs opacity-70>兩人的課程專案多 4 個轉手 view 類別，成本大於好處；改由 4.2 介面表與 code review 把關</div>
+  </div>
+</div>
+
+<div border="2 solid red-800" bg="red-800/15" rounded-lg overflow-hidden h-full>
+  <div bg="red-800/40" px-4 py-2 flex items-center>
+    <div i-carbon:user text-red-300 text-xl mr-2 />
+    <span font-bold>#8 → D4 由人決定</span>
+  </div>
+  <div px-4 py-3 text-sm flex flex-col gap-3>
+    <div>超過單次上限要平均分攤、先削相鄰設施、還是不讓危機抽到這麼大，<span text-amber-300>會改變危機的手感</span>。</div>
+    <div text-xs opacity-70>依第 3 章不交給 AI。「k 改了上限要跟著改」這點正確，記為待組內與客戶討論</div>
+  </div>
+</div>
+
+<div border="2 solid red-800" bg="red-800/15" rounded-lg overflow-hidden h-full>
+  <div bg="red-800/40" px-4 py-2 flex items-center>
+    <div i-carbon:time text-red-300 text-xl mr-2 />
+    <span font-bold>#12 → YAGNI</span>
+  </div>
+  <div px-4 py-3 text-sm flex flex-col gap-3>
+    <div>4.3 已決定 rawTarget 公式<span text-amber-300>留到實作時依試玩決定</span>（NFR-10）。</div>
+    <div text-xs opacity-70>現在替還沒定的公式設計介面太早；公式變複雜時再拆</div>
+  </div>
+</div>
+
+</v-clicks>
+
+</div>
+
+---
+class: py-10
 ---
 
 # 實作 #1：SupplyReservation
 
+<span>「只結算一次」的檢查收進 SupplyStock，不變量只在一處維護</span>
+
+<div mt-5 bg="white/5" backdrop-blur-sm border="1 white/10" rounded-lg>
+
 ```gdscript
-# Station 對外的介面（依 D1，Station 仍是唯一入口）
+# Station 對外的介面（D1：仍是唯一入口）
 func reserveSupply(amount: int) -> SupplyReservation   # 不夠時回傳 null
-func consumeSupply(res: SupplyReservation) -> bool     # 已結算過則回傳 false
-func releaseSupply(res: SupplyReservation) -> bool     # 已結算過則回傳 false
+func consumeSupply(res: SupplyReservation) -> bool     # 已結算過 → false
+func releaseSupply(res: SupplyReservation) -> bool     # 已結算過 → false
 func getSupply() -> Dictionary                         # {total, reserved, available}
 ```
 
-- `SupplyReservation` 記錄自己是否已經結算
-- `SupplyStock` 拒絕 null 和已結算的預留，「只結算一次」只在這裡檢查
-- 呼叫端拿不到數量去扣別人的預留
+</div>
+
+<div mt-5 grid grid-cols-3 gap-3 text-sm>
+  <div v-click border="2 solid white/5" bg="white/5" rounded-lg px-4 py-3 flex items-start gap-2>
+    <div i-carbon:tag text-blue-300 text-lg mt-0.5 />
+    <div><div font-medium>SupplyReservation</div><div text-xs opacity-70>記住自己是否已結算</div></div>
+  </div>
+  <div v-click border="2 solid white/5" bg="white/5" rounded-lg px-4 py-3 flex items-start gap-2>
+    <div i-carbon:data-base text-blue-300 text-lg mt-0.5 />
+    <div><div font-medium>SupplyStock</div><div text-xs opacity-70>拒絕 null 與已結算的預留</div></div>
+  </div>
+  <div v-click border="2 solid white/5" bg="white/5" rounded-lg px-4 py-3 flex items-start gap-2>
+    <div i-carbon:security text-blue-300 text-lg mt-0.5 />
+    <div><div font-medium>呼叫端</div><div text-xs opacity-70>不能再用數量去扣別人的預留</div></div>
+  </div>
+</div>
 
 ---
-
-# CI 測試
-
-每次 push 或對 main 開 PR，GitHub Actions 會用 Godot 4.7.2 headless 跑 gdUnit4 6.2.2 的單元測試（`.github/workflows/tests.yml`）。
-
-目前的測試：
-
-- `test_reservation_cannot_be_settled_twice`
-- `test_released_reservation_cannot_be_consumed`
-- `test_reserve_more_than_available_returns_null`
-- `test_consume_lowers_total_and_reserved`
-
-為了確認測試真的有用，我們把「只結算一次」的檢查拿掉再跑一次，結果有 2 個測試失敗（Expecting 'false' but is 'true'），加回去後全部通過。
-
+class: py-10
 ---
 
-# SDS 需要更新的地方
+# CI/CD 結果
 
-| 章節 | 要改什麼 |
-| --- | --- |
-| 第 3 章 D1 | `reserveSupply()` 改回傳 SupplyReservation（#1）、改發 `repair_needed`（#2）；決定本身不變 |
-| 第 3 章 D2 | 取捨欄寫的「只在部分子類別」在 #5 之後不成立，要改寫 |
-| 4.2、4.3 與類別圖 | #1、#2、#3、#5、#6、#9、#10 會改到方法簽名和關聯 |
-| 4.1 Component 1 | #13、#14 等負責人確認後一起寫入 |
-| 第 5 章 SOUP | 新增 gdUnit4 6.2.2（MikeSchulze/gdUnit4，MIT） |
+<span>每次 push 與 PR 都在 GitHub Actions 上自動跑單元測試</span>
 
+<div mt-6 flex items-center justify-center gap-3 text-sm>
+  <div v-click flex items-center gap-2 border="2 solid white/5" bg="white/5" rounded-lg px-4 py-2>
+    <div i-carbon:branch text-blue-300 text-lg /><span>push／PR 到 main</span>
+  </div>
+  <div v-after i-carbon:arrow-right opacity-50 />
+  <div v-after flex items-center gap-2 border="2 solid white/5" bg="white/5" rounded-lg px-4 py-2>
+    <div i-carbon:container-software text-blue-300 text-lg /><span>Godot 4.7.2 headless</span>
+  </div>
+  <div v-after i-carbon:arrow-right opacity-50 />
+  <div v-after flex items-center gap-2 border="2 solid white/5" bg="white/5" rounded-lg px-4 py-2>
+    <div i-carbon:test-tool text-blue-300 text-lg /><span>gdUnit4 6.2.2</span>
+  </div>
+  <div v-after i-carbon:arrow-right opacity-50 />
+  <div v-after flex items-center gap-2 border="2 solid white/5" bg="white/5" rounded-lg px-4 py-2>
+    <div i-carbon:task text-blue-300 text-lg /><span>Run GdUnit4 Tests</span>
+  </div>
+</div>
+
+<div mt-6 grid grid-cols-2 gap-6>
+  <div v-click border="2 solid white/5" bg="white/5" rounded-lg overflow-hidden>
+    <div bg="white/10" px-4 py-2 flex items-center>
+      <div i-carbon:list-checked text-blue-300 text-xl mr-2 />
+      <span font-bold>CI 跑的測試</span>
+    </div>
+    <div px-4 py-3 font-mono text-xs flex flex-col gap-1>
+      <div>test_reservation_cannot_be_settled_twice</div>
+      <div>test_released_reservation_cannot_be_consumed</div>
+      <div>test_reserve_more_than_available_returns_null</div>
+      <div>test_consume_lowers_total_and_reserved</div>
+    </div>
+  </div>
+  <div v-click border="2 solid white/5" bg="white/5" rounded-lg overflow-hidden>
+    <div bg="white/10" px-4 py-2 flex items-center>
+      <div i-carbon:warning-alt text-amber-300 text-xl mr-2 />
+      <span font-bold>測試真的抓得到錯嗎？</span>
+    </div>
+    <div px-4 py-3 text-sm flex flex-col gap-2>
+      <div>把「只結算一次」的檢查拿掉再跑一次</div>
+      <div><span text-red-300 font-semibold>2 個測試失敗</span><span opacity-70>：Expecting 'false' but is 'true'</span></div>
+      <div text-xs opacity-60>先讓測試在舊設計上失敗，才相信它守得住規則</div>
+    </div>
+  </div>
+</div>
+
+<div mt-4 text-xs opacity-60 text-center>.github/workflows/tests.yml · godot-gdunit-labs/gdUnit4-action</div>
+
+---
+class: py-10
+---
+
+# 對 SDS 的影響
+
+<span>哪些章節要回頭更新</span>
+
+<div mt-6 flex flex-col gap-3>
+  <div v-click flex items-center gap-4 border="2 solid white/5" bg="white/5" rounded-lg px-5 py-3>
+    <div i-carbon:edit text-blue-300 text-2xl />
+    <div><span font-semibold>第 3 章 D1</span><span opacity-70 text-sm ml-3><code>reserveSupply()</code> 回傳 SupplyReservation（#1）、改發 <code>repair_needed</code>（#2）；決定本身不變</span></div>
+  </div>
+  <div v-click flex items-center gap-4 border="2 solid white/5" bg="white/5" rounded-lg px-5 py-3>
+    <div i-carbon:edit text-blue-300 text-2xl />
+    <div><span font-semibold>第 3 章 D2</span><span opacity-70 text-sm ml-3>取捨欄「只在部分子類別」在 #5 後不再成立，要改寫</span></div>
+  </div>
+  <div v-click flex items-center gap-4 border="2 solid white/5" bg="white/5" rounded-lg px-5 py-3>
+    <div i-carbon:flow text-blue-300 text-2xl />
+    <div><span font-semibold>4.2／4.3 與類別圖</span><span opacity-70 text-sm ml-3>#1、#2、#3、#5、#6、#9、#10 會改到方法簽名與關聯</span></div>
+  </div>
+  <div v-click flex items-center gap-4 border="2 solid white/5" bg="white/5" rounded-lg px-5 py-3>
+    <div i-carbon:user-multiple text-amber-300 text-2xl />
+    <div><span font-semibold>4.1 Component 1</span><span opacity-70 text-sm ml-3>#13、#14 由負責人確認後一起寫入</span></div>
+  </div>
+  <div v-click flex items-center gap-4 border="2 solid white/5" bg="white/5" rounded-lg px-5 py-3>
+    <div i-carbon:package text-green-300 text-2xl />
+    <div><span font-semibold>第 5 章 SOUP</span><span opacity-70 text-sm ml-3>gdUnit4 6.2.2 · MikeSchulze/gdUnit4 · MIT</span></div>
+  </div>
+</div>
+
+---
+class: py-10
 ---
 
 # 心得
 
-**AI 幫上忙的地方**
+<span>AI 找問題，人做決定</span>
 
-- 找到跨章節的不一致：4.2 和 IF-03 有兩條 consume 路徑
-- 找到類別圖沒畫出來的循環依賴：#10 GameClock 和 Wave
-- 每條建議都附了回歸測試，可以直接拿來寫
-
-**還是要我們自己判斷的地方**
-
-- AI 不知道 D1 是刻意的取捨，所以一直建議拆 Station
-- 影響遊戲手感的決定（D4），就算 AI 講得有道理也由我們決定
-- 測試要先在舊設計上失敗過，才能確定它有效
+<div mt-6 grid grid-cols-2 gap-6>
+  <div v-click border="2 solid white/5" bg="white/5" rounded-lg overflow-hidden>
+    <div bg="white/10" px-4 py-2 flex items-center>
+      <div i-carbon:thumbs-up text-green-300 text-xl mr-2 />
+      <span font-bold>AI 做得好的</span>
+    </div>
+    <div px-4 py-3 flex flex-col gap-3 text-sm>
+      <div>抓到跨章節的不一致<div text-xs opacity-60>4.2 與 IF-03 兩條 consume 路徑</div></div>
+      <div>找出類別圖沒畫的循環依賴<div text-xs opacity-60>#10 GameClock ↔ Wave</div></div>
+      <div>每條都附上可以直接寫的回歸測試</div>
+    </div>
+  </div>
+  <div v-click border="2 solid white/5" bg="white/5" rounded-lg overflow-hidden>
+    <div bg="white/10" px-4 py-2 flex items-center>
+      <div i-carbon:user-admin text-amber-300 text-xl mr-2 />
+      <span font-bold>我們要把關的</span>
+    </div>
+    <div px-4 py-3 flex flex-col gap-3 text-sm>
+      <div>AI 不知道 D1 是刻意的取捨<div text-xs opacity-60>會一直建議拆 Station</div></div>
+      <div>遊戲手感的決定不交給 AI<div text-xs opacity-60>D4 即使 AI 說得有理也一樣</div></div>
+      <div>先讓測試在舊設計上失敗，才相信它</div>
+    </div>
+  </div>
+</div>
 
 ---
 layout: center
+class: text-center
 ---
 
 # 謝謝
 
-審查紀錄在 SDS 附錄 A，prompt 與 AI 輸出在附錄 B。
+<div mt-4 opacity-60 text-sm>
+完整紀錄：SDS 附錄 A（審查紀錄）· 附錄 B（prompt 與輸出）
+</div>
