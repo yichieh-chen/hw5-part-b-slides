@@ -56,6 +56,6 @@ class: py-10
 <div v-click mt-5 flex justify-center>
   <div border="2 solid white/5" bg="white/5" backdrop-blur-sm rounded-lg px-6 py-3 flex items-center gap-3>
     <div i-carbon:document-attachment text-yellow-300 text-2xl />
-    <span>完整 prompt 與 AI 輸出原文：SDS 附錄 B、repo <code>docs/hw5/part-b/</code></span>
+    <span>實際的 prompt 見下一頁；完整原文與 AI 輸出：SDS 附錄 B</span>
   </div>
 </div>

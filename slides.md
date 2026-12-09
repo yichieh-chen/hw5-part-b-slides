@@ -34,6 +34,10 @@ src: ./pages/02-method.md
 ---
 
 ---
+src: ./pages/02b-prompt.md
+---
+
+---
 src: ./pages/03-results.md
 ---
 
@@ -47,6 +51,10 @@ src: ./pages/05-suggestions-2.md
 
 ---
 src: ./pages/06-accepted.md
+---
+
+---
+src: ./pages/06a-accepted-list.md
 ---
 
 ---
