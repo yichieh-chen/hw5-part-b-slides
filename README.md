@@ -5,6 +5,15 @@
 - 內容來源：group-waterfall SDS 附錄 A（設計審查紀錄）、附錄 B（prompt 與 AI 輸出）
 - 實作與 CI：ntust-swe-project/group-waterfall PR #10
 
+## 結構
+
+- `slides.md`：封面，並依序載入 `pages/` 下的每一頁
+- `pages/`：一頁一個 Markdown 檔，要改哪頁就改哪個檔
+- `global-bottom.vue`：背景
+- `style.css`：共用樣式
+
+共編：改完 push 到 main，GitHub Actions 會自動重新部署。
+
 ## 本機預覽
 
 ```bash

@@ -1,0 +1,48 @@
+---
+class: py-10
+---
+
+# 為什麼拒絕
+
+<span>理由對齊第 3 章已做過的設計決定</span>
+
+<div mt-6 grid grid-cols-3 gap-4>
+
+<v-clicks>
+
+<div border="2 solid red-800" bg="red-800/15" rounded-lg overflow-hidden h-full>
+  <div bg="red-800/40" px-4 py-2 flex items-center>
+    <div i-carbon:close-outline text-red-300 text-xl mr-2 />
+    <span font-bold>#4、#7 → D1</span>
+  </div>
+  <div px-4 py-3 text-sm flex flex-col gap-3>
+    <div>Station 方法多、有 god class 風險，是 D1 <span text-amber-300>已經接受的取捨</span>：換到物資與損壞只有一個入口。</div>
+    <div text-xs opacity-70>兩人的課程專案多 4 個轉手 view 類別，成本大於好處；改由 4.2 介面表與 code review 把關</div>
+  </div>
+</div>
+
+<div border="2 solid red-800" bg="red-800/15" rounded-lg overflow-hidden h-full>
+  <div bg="red-800/40" px-4 py-2 flex items-center>
+    <div i-carbon:user text-red-300 text-xl mr-2 />
+    <span font-bold>#8 → D4 由人決定</span>
+  </div>
+  <div px-4 py-3 text-sm flex flex-col gap-3>
+    <div>超過單次上限要平均分攤、先削相鄰設施、還是不讓危機抽到這麼大，<span text-amber-300>會改變危機的手感</span>。</div>
+    <div text-xs opacity-70>依第 3 章不交給 AI。「k 改了上限要跟著改」這點正確，記為待組內與客戶討論</div>
+  </div>
+</div>
+
+<div border="2 solid red-800" bg="red-800/15" rounded-lg overflow-hidden h-full>
+  <div bg="red-800/40" px-4 py-2 flex items-center>
+    <div i-carbon:time text-red-300 text-xl mr-2 />
+    <span font-bold>#12 → YAGNI</span>
+  </div>
+  <div px-4 py-3 text-sm flex flex-col gap-3>
+    <div>4.3 已決定 rawTarget 公式<span text-amber-300>留到實作時依試玩決定</span>（NFR-10）。</div>
+    <div text-xs opacity-70>現在替還沒定的公式設計介面太早；公式變複雜時再拆</div>
+  </div>
+</div>
+
+</v-clicks>
+
+</div>
